@@ -33,6 +33,7 @@ def add_product(latest_id, inventory):
         except ValueError:
             print("invalid input! quantity must be a number!")
 
+
 def Latest_id(inventory):
     if len(inventory) <= 0:
         return 1001
@@ -43,7 +44,6 @@ def Latest_id(inventory):
             id.append(item[0])
 
         return int(max(id)) + 1
-
 
 
 def load_file(INVENTORY_FILE, inventory):
@@ -57,9 +57,11 @@ def load_file(INVENTORY_FILE, inventory):
     except json.JSONDecodeError:
         print("Invalid file")
 
+
 def save_file(INVENTORY_FILE, inventory):
     with open (INVENTORY_FILE, 'w') as file:
         json.dump(inventory, file, indent = 4)
+
 
 def main():
     inventory = []
@@ -70,5 +72,6 @@ def main():
         latest_id = Latest_id(inventory)
         add_product(latest_id, inventory)
         save_file(INVENTORY_FILE, inventory)
+
 
 main()
